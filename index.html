@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>you're gonna have a bad time.</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DotGothic16&display=swap');
+
+        body, html {
+            background-color: #000;
+            color: #fff;
+            font-family: 'DotGothic16', sans-serif;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            text-transform: lowercase;
+        }
+
+        /* 初始進入按鈕 */
+        #start-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            cursor: pointer;
+        }
+
+        #start-overlay h1 { font-size: 3rem; color: #fff; }
+        #start-overlay p { color: #ffff00; font-size: 1.5rem; }
+
+        /* Sans 人物圖 (使用經典 GIF) */
+        .sans-character {
+            width: 200px;
+            image-rendering: pixelated;
+            margin-bottom: 20px;
+            z-index: 5;
+        }
+
+        /* 戰鬥對話框 */
+        .battle-box {
+            width: 90%;
+            max-width: 650px;
+            height: 220px;
+            border: 6px solid #fff;
+            padding: 25px;
+            background: #000;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            position: relative;
+            box-sizing: border-box;
+        }
+
+        /* 作品連結 */
+        .work-link {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.4rem;
+            padding-left: 35px;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .work-link:hover {
+            color: #ffff00;
+        }
+
+        /* 靈魂心形圖標 */
+        .work-link:hover::before {
+            content: "❤";
+            color: #ff0000;
+            position: absolute;
+            left: 0;
+            font-size: 1.5rem;
+            animation: pulse 0.2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* 狀態列 */
+        .stat-bar {
+            width: 90%;
+            max-width: 650px;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+        }
+
+        .hp-box {
+            display: flex;
+            align-items: center;
+            margin-left: 20px;
+        }
+
+        .hp-bar-bg {
+            width: 100px;
+            height: 20px;
+            background: #ff0000;
+            margin: 0 10px;
+        }
+
+        .hp-bar-fill {
+            width: 1%; /* Sans 的 1 HP 幽默 */
+            height: 100%;
+            background: #ffff00;
+        }
+
+        /* 經典按鈕 */
+        .button-row {
+            width: 90%;
+            max-width: 700px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .btn {
+            width: 160px;
+            border: 3px solid #e07a22;
+            color: #e07a22;
+            text-align: center;
+            padding: 10px 0;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .btn.active {
+            border-color: #ffff00;
+            color: #ffff00;
+        }
+
+        /* 背景藍光特效 */
+        .bad-time-glow {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, rgba(0,235,255,0.1) 0%, rgba(0,0,0,1) 70%);
+            pointer-events: none;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="start-overlay" onclick="startBattle()">
+        <h1>* ...</h1>
+        <p>[ 點擊開始戰鬥 ]</p>
+    </div>
+
+    <div class="bad-time-glow"></div>
+
+    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHY5bXF6am1ycXh6Yng1Znd4eDhleXh6Yng1Znd4eDhleXh6YngmbXA9Zw/UCQ7CoEt1VmSRZ9H0O/giphy.gif" 
+         alt="Sans" class="sans-character">
+
+    <div class="battle-box">
+        <a href="https://hzy0213.github.io/took2/" class="work-link" target="_blank">* took2</a>
+        <a href="https://hzy0213.github.io/test/" class="work-link" target="_blank">* test</a>
+        <a href="https://hzy0213.github.io/music.mp3/" class="work-link" target="_blank">* music</a>
+        <a href="https://hzy0213.github.io/gojo/" class="work-link" target="_blank">* gojo</a>
+        <a href="https://hzy0213.github.io/school/" class="work-link" target="_blank">* school</a>
+        <a href="https://hzy0213.github.io/2d/" class="work-link" target="_blank">* 2d_world</a>
+        <a href="https://hzy0213.github.io/PoKe01/" class="work-link" target="_blank">* PoKe01</a>
+        <a href="https://hzy0213.github.io/PoKe/" class="work-link" target="_blank">* PoKe_main</a>
+    </div>
+
+    <div class="stat-bar">
+        <span>PLAYER  LV 19</span>
+        <div class="hp-box">
+            <span style="font-size: 0.8rem;">HP</span>
+            <div class="hp-bar-bg"><div class="hp-bar-fill"></div></div>
+            <span>1 / 92</span>
+        </div>
+    </div>
+
+    <div class="button-row">
+        <div class="btn">FIGHT</div>
+        <div class="btn active">ACT</div>
+        <div class="btn">ITEM</div>
+        <div class="btn">MERCY</div>
+    </div>
+
+    <audio id="megalovania" loop>
+        <source src="https://ia800705.us.archive.org/28/items/Megalovania_543/Megalovania.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function startBattle() {
+            // 隱藏遮罩
+            document.getElementById('start-overlay').style.display = 'none';
+            
+            // 播放音樂
+            const audio = document.getElementById('megalovania');
+            audio.volume = 0.5;
+            audio.play();
+
+            // 控制台冷笑話
+            console.log("%c* it's a beautiful day outside.", "color: white; font-size: 20px;");
+            console.log("%c* birds are singing, flowers are blooming...", "color: white; font-size: 20px;");
+            console.log("%c* on days like these, kids like you...", "color: white; font-size: 20px;");
+            console.log("%c* S H O U L D  B E  B U R N I N G  I N  H E L L .", "color: red; font-size: 30px; font-weight: bold;");
+        }
+    </script>
+</body>
+</html>
