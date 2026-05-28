@@ -2,7 +2,7 @@
 <html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Sans Final Battle - Portfolio</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=DotGothic16&display=swap');
@@ -10,6 +10,7 @@
         * {
             box-sizing: border-box;
             cursor: url('https://cur.cursors-4u.net/games/gam-13/gam1282.cur'), auto;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
@@ -17,12 +18,13 @@
             color: #fff;
             font-family: 'DotGothic16', sans-serif;
             margin: 0;
-            height: 100vh;
+            padding: 10px;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            overflow: hidden;
+            overflow-x: hidden;
             text-transform: lowercase;
         }
 
@@ -36,91 +38,99 @@
             align-items: center;
             justify-content: center;
             z-index: 9999;
+            text-align: center;
+            padding: 20px;
         }
 
-        #overlay h1 { font-size: 3rem; margin: 0; }
-        #overlay p { color: #ffff00; font-size: 1.5rem; margin-top: 20px; animation: blink 1s infinite; }
+        #overlay h1 { font-size: clamp(2rem, 8vw, 3rem); margin: 0; }
+        #overlay p { color: #ffff00; font-size: clamp(1rem, 5vw, 1.5rem); margin-top: 20px; animation: blink 1s infinite; }
 
         @keyframes blink { 50% { opacity: 0; } }
 
-        /* 音樂控制面板 */
+        /* 音樂控制面板 - 響應式位置 */
         .audio-controls {
-            position: fixed;
-            top: 20px;
-            right: 20px;
+            position: absolute;
+            top: 15px;
+            right: 15px;
             display: flex;
             flex-direction: column;
             align-items: flex-end;
-            gap: 10px;
+            gap: 8px;
             z-index: 100;
         }
 
         #music-toggle {
-            padding: 8px 15px;
-            border: 3px solid #fff;
+            padding: 6px 12px;
+            border: 2px solid #fff;
             background: #000;
             color: #fff;
             font-family: 'DotGothic16', sans-serif;
-            font-size: 1rem;
-            transition: 0.2s;
-        }
-
-        #music-toggle:hover {
-            background: #fff;
-            color: #000;
+            font-size: 0.9rem;
         }
 
         .volume-container {
             display: flex;
             align-items: center;
-            gap: 10px;
-            background: rgba(0,0,0,0.7);
-            padding: 5px 10px;
+            gap: 8px;
+            background: rgba(0,0,0,0.8);
+            padding: 4px 8px;
             border: 1px solid #555;
+            font-size: 0.8rem;
         }
 
-        input[type=range] {
-            cursor: pointer;
-            accent-color: #fff;
-        }
-
-        /* Sans 人物圖 */
+        /* Sans 人物圖 - 響應式縮放 */
         .sans-container {
             margin-bottom: 20px;
             z-index: 5;
+            text-align: center;
         }
 
         .sans-sprite {
-            width: 160px;
+            width: clamp(100px, 30vw, 160px);
             image-rendering: pixelated;
             animation: bounce 0.6s infinite alternate ease-in-out;
         }
 
         @keyframes bounce {
             from { transform: translateY(0); }
-            to { transform: translateY(-15px); }
+            to { transform: translateY(-10px); }
         }
 
-        /* 戰鬥選單 */
+        /* 戰鬥選單 - 核心響應式設計 */
         .battle-ui {
-            width: 90%;
+            width: 100%;
             max-width: 650px;
-            border: 6px solid #fff;
-            padding: 25px;
+            border: 4px solid #fff;
+            padding: 15px;
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
+            grid-template-columns: 1fr 1fr; /* 預設兩欄 */
+            gap: 10px;
             background: #000;
+        }
+
+        @media (max-width: 480px) {
+            .battle-ui {
+                grid-template-columns: 1fr; /* 手機變單欄 */
+                padding: 10px;
+            }
+            .action-btns {
+                gap: 5px !important;
+            }
+            .btn {
+                font-size: 1.1rem !important;
+                padding: 5px 0 !important;
+            }
         }
 
         .work-link {
             color: #fff;
             text-decoration: none;
-            font-size: 1.4rem;
+            font-size: clamp(1.1rem, 4vw, 1.4rem);
             display: flex;
             align-items: center;
             position: relative;
-            padding-left: 35px;
+            padding-left: 30px;
+            min-height: 40px;
         }
 
         .work-link:hover { color: #ffff00; }
@@ -130,24 +140,26 @@
             color: #ff0000;
             position: absolute;
             left: 0;
-            font-size: 1.5rem;
+            font-size: 1.2rem;
         }
 
         /* 狀態列 */
         .stats {
-            width: 90%;
+            width: 100%;
             max-width: 650px;
-            margin: 20px 0;
+            margin: 15px 0;
             display: flex;
             align-items: center;
-            font-size: 1.5rem;
+            justify-content: center;
+            font-size: clamp(1rem, 4vw, 1.5rem);
+            flex-wrap: wrap;
         }
 
         .hp-bar-bg {
-            width: 100px;
-            height: 20px;
+            width: 80px;
+            height: 16px;
             background: #f00;
-            margin: 0 15px;
+            margin: 0 10px;
         }
 
         .hp-bar-fill {
@@ -156,20 +168,22 @@
             background: #ff0;
         }
 
+        /* 動作按鈕 - 響應式佈局 */
         .action-btns {
-            width: 90%;
-            max-width: 700px;
+            width: 100%;
+            max-width: 650px;
             display: flex;
             justify-content: space-between;
+            gap: 10px;
         }
 
         .btn {
-            width: 160px;
-            border: 3px solid #e07a22;
+            flex: 1;
+            border: 2px solid #e07a22;
             color: #e07a22;
             text-align: center;
             padding: 8px 0;
-            font-size: 1.8rem;
+            font-size: clamp(1rem, 3vw, 1.6rem);
             font-weight: bold;
         }
 
@@ -212,7 +226,7 @@
     </div>
 
     <div class="stats">
-        <span>PLAYER  LV 19</span>
+        <span>PLAYER LV 19</span>
         <div class="hp-bar-bg"><div class="hp-bar-fill"></div></div>
         <span>1 / 92</span>
     </div>
@@ -229,7 +243,6 @@
         const btn = document.getElementById('music-toggle');
         const slider = document.getElementById('volume-slider');
 
-        // 初始化音量
         audio.volume = slider.value;
 
         function startBattle() {
