@@ -43,24 +43,45 @@
 
         @keyframes blink { 50% { opacity: 0; } }
 
-        /* 音樂開關按鈕 */
-        #music-toggle {
+        /* 音樂控制面板 */
+        .audio-controls {
             position: fixed;
             top: 20px;
             right: 20px;
-            padding: 10px 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 10px;
+            z-index: 100;
+        }
+
+        #music-toggle {
+            padding: 8px 15px;
             border: 3px solid #fff;
             background: #000;
             color: #fff;
             font-family: 'DotGothic16', sans-serif;
             font-size: 1rem;
-            z-index: 100;
             transition: 0.2s;
         }
 
         #music-toggle:hover {
             background: #fff;
             color: #000;
+        }
+
+        .volume-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0,0,0,0.7);
+            padding: 5px 10px;
+            border: 1px solid #555;
+        }
+
+        input[type=range] {
+            cursor: pointer;
+            accent-color: #fff;
         }
 
         /* Sans 人物圖 */
@@ -162,7 +183,13 @@
         <p>[ 點擊進入戰鬥 ]</p>
     </div>
 
-    <button id="music-toggle" onclick="toggleMusic()">MUSIC: ON</button>
+    <div class="audio-controls">
+        <button id="music-toggle" onclick="toggleMusic()">MUSIC: ON</button>
+        <div class="volume-container">
+            <span>VOL</span>
+            <input type="range" id="volume-slider" min="0" max="1" step="0.1" value="0.5" oninput="changeVolume(this.value)">
+        </div>
+    </div>
     
     <audio id="bgm" loop>
         <source src="https://raw.githubusercontent.com/hzy0213/works/main/undertalesans-%E4%B8%BB%E9%A1%8C%E6%9B%B2.mp3" type="audio/mpeg">
@@ -200,11 +227,14 @@
     <script>
         const audio = document.getElementById('bgm');
         const btn = document.getElementById('music-toggle');
+        const slider = document.getElementById('volume-slider');
+
+        // 初始化音量
+        audio.volume = slider.value;
 
         function startBattle() {
             document.getElementById('overlay').style.display = 'none';
             audio.play();
-            console.log("* you feel your sins crawling on your back.");
         }
 
         function toggleMusic() {
@@ -215,6 +245,10 @@
                 audio.pause();
                 btn.innerText = "MUSIC: OFF";
             }
+        }
+
+        function changeVolume(val) {
+            audio.volume = val;
         }
     </script>
 </body>
